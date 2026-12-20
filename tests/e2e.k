@@ -21,5 +21,12 @@ fn main() {
     // 03: isolated replay
     let r2 = mail_eml::read_message("DATE: x\nFROM: y\n\nOK");
     assert(r2.ok && r2.body_len == 2);
+    // diagnostic coverage
+    assert(mail_eml::eml_diagnostic(0) == "ok");
+    assert(mail_eml::eml_diagnostic(1) == "missing_header_body_separator");
+    assert(mail_eml::eml_diagnostic(2) == "malformed_header_line");
+    assert(mail_eml::eml_diagnostic(3) == "missing_required_from_or_date");
+    assert(mail_eml::eml_diagnostic(99) == "unknown_eml_error");
+    assert(mail_eml::eml_diagnostic(-1) == "unknown_eml_error");
     print("E2E OK");
 }
