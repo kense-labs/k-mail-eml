@@ -1,6 +1,6 @@
 namespace mail_eml;
 import std;
-import .internal.core;
+import .internal.mail_eml_core;
 
 struct EmlMessage {
     ok:           bool = false,
@@ -21,7 +21,7 @@ fn eml_diagnostic(rc: i64) -> const u8[:] {
 fn read_message(raw: const u8[:]) -> EmlMessage {
     var hend:   i64 = 0;
     var bstart: i64 = 0;
-    if !core::split_head_body(raw, hend, bstart) || hend == 0 {
+    if !mail_eml_core::split_head_body(raw, hend, bstart) || hend == 0 {
         return EmlMessage { ok: false, rc: 1, .. };
     }
     var hcnt: i64 = 0;
@@ -42,8 +42,8 @@ fn read_message(raw: const u8[:]) -> EmlMessage {
                     for j in line.len { if line[j] == 58 { col = j; break; } }
                     if col <= 0 { return EmlMessage { ok: false, rc: 2, .. }; }
                     let name = line[..col];
-                    if core::lower_eq(name, "from") { has_from = true; }
-                    if core::lower_eq(name, "date") { has_date = true; }
+                    if mail_eml_core::lower_eq(name, "from") { has_from = true; }
+                    if mail_eml_core::lower_eq(name, "date") { has_date = true; }
                     hcnt += 1;
                 }
             }
