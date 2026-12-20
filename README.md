@@ -1,6 +1,6 @@
 # k-mail-eml
 
-K0525 · 原始邮件读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0525 · 原始邮件读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5322 原始 .eml 邮件读取：按空行切分头部与正文（支持空正文）、校验必填 From/Date 头与头部条数上限。
 
@@ -11,7 +11,7 @@ RFC 5322 原始 .eml 邮件读取：按空行切分头部与正文（支持空�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_eml;`：
 
 ```sh
-k add kense-labs/k-mail-eml --version "^0.1.0"
+k add kense-labs/k-mail-eml --version "^0.1.1"
 k lock
 k audit
 ```
